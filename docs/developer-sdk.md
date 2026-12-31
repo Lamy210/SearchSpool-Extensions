@@ -35,6 +35,30 @@ flowchart TD
 
 wrapper は型を生成しただけで runtime validator になると主張しない。generated output と generator 作成版・依存 lock・input schema digest を固定し、変換後も Core が同じ契約で検証する。SDK/API の対応言語/OS/feature/support window は合格した matrix のみ掲載。Core 内部 Rust crate を第三者の安定 API と見なさない。P0a の wrapper 必須化、任意 SDK の自身による runtime download/execute は不要。
 
+### 2.1 言語サポートマトリクス（P0 時点）
+
+| 言語 | P0 (declarative) | P1 (worker) | P2 (WASM) | 公式 wrapper | 推奨バリデータ |
+|---|---|---|---|---|---|
+| TypeScript | ✅ 完全対応 | ⏳ Core プロトコル依存 | ❓ 未定 | ❌ 需要待ち | ajv (`--spec=draft2020`) |
+| Python | ✅ 完全対応 | ⏳ Core プロトコル依存 | ❓ 未定 | ❌ 需要待ち | jsonschema / pydantic |
+| Rust | ✅ 完全対応 | ⏳ Core プロトコル依存 | ✅ WIT/WASI first-class | ❌ 需要待ち | jsonschema-rs |
+| Go | ✅ 完全対応 | ⏳ Core プロトコル依存 | ⚠️ TinyGo 限定 | ❌ 需要待ち | santhosh-tekuri/jsonschema |
+| Java | ✅ 完全対応 | ⏳ Core プロトコル依存 | ❌ 困難 | ❌ 需要待ち | networknt/json-schema-validator |
+
+**重要**: P0 は language-neutral。どの言語の作者も、既存の成熟 JSON Schema 2020-12 バリデータで即座に拡張を作成・検証できる。ボトルネックは SDK ではなく、Core の P1 プロトコル選定。
+
+### 2.2 公式 / コミュニティ区分
+
+| 区分 | 条件 | 配布元 | 保守責任 |
+|---|---|---|---|
+| **公式 wrapper** | ① 需要証拠 ≥2件 ② conformance 合格 ③ 保守コミット割り当て | SearchSpool-Extensions org | Lamy210 + 指名メンテナー |
+| **コミュニティ wrapper** | ① conformance 合格 | 作者の個人リポジトリ | 作者 |
+| **Language-neutral（SDK なし）** | なし | なし（Core schema 直接使用） | Core |
+
+### 2.3 Wrapper 昇格ポリシー
+
+公式 wrapper への昇格条件・降格条件・需要測定方法は [wrapper-escalation-policy.md](wrapper-escalation-policy.md) を参照。
+
 ## 3. 第三者テストセット
 | fixture group | 正常系・拒否系の期待 |
 |---|---|
