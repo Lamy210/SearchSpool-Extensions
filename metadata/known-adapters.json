@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "description": "Stand-in registry of Core-approved adapter IDs for P0 semantic validation. This local list will be replaced by live Core registry integration in E1.3 (profile/source registry initial setup).",
+  "verified_at": "2026-12-31",
+  "source": "Synthetic fixture-only list. No production adapter or runtime is supplied.",
+  "adapters": [
+    "fixture-local-docs"
+  ]
+}

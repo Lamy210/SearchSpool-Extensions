@@ -1,0 +1,15 @@
+{
+  "id": "positive-fileIndex",
+  "record": "fileIndex",
+  "shape_valid": true,
+  "value": {
+    "files": [
+      {
+        "path": "profiles/default.json",
+        "size_bytes": 0,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ]
+  },
+  "note": "Synthetic, non-installable. No trust or grant."
+}

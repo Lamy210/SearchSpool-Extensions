@@ -1,0 +1,16 @@
+{
+  "id": "example.minimal:default",
+  "extension_ids": [
+    "example.minimal"
+  ],
+  "source_ids": [
+    "example.minimal:docs"
+  ],
+  "ranking_preset_id": "core-default",
+  "budget_class": "small",
+  "language": "ja",
+  "filters": {
+    "freshness_days": 1,
+    "max_results": 10
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bad-digest",
+  "record": "fileIndex",
+  "shape_valid": false,
+  "value": {
+    "files": [
+      {
+        "path": "profiles/default.json",
+        "size_bytes": 0,
+        "sha256": "bad"
+      }
+    ]
+  }
+}

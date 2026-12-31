@@ -1,0 +1,22 @@
+{
+  "id": "positive-profile",
+  "record": "profile",
+  "shape_valid": true,
+  "value": {
+    "id": "example.docs-fixture:default",
+    "extension_ids": [
+      "example.docs-fixture"
+    ],
+    "source_ids": [
+      "example.docs-fixture:docs"
+    ],
+    "ranking_preset_id": "core-default",
+    "budget_class": "small",
+    "language": "ja",
+    "filters": {
+      "freshness_days": 1,
+      "max_results": 10
+    }
+  },
+  "note": "Synthetic, non-installable. No trust or grant."
+}

@@ -1,0 +1,32 @@
+{
+  "id": "worker-in-P0",
+  "record": "manifest",
+  "shape_valid": false,
+  "value": {
+    "id": "example.docs-fixture",
+    "version": "0.1.0",
+    "schema_version": "0.1.0",
+    "contract_version": "0.1.0",
+    "core_range": "=0.0.0-fixture",
+    "license": "MIT",
+    "entry_kind": "worker",
+    "capabilities": [
+      "source.declare",
+      "profile.select",
+      "provider.search"
+    ],
+    "required_grants": [
+      {
+        "capability": "provider.search",
+        "source_id": "example.docs-fixture:docs"
+      }
+    ],
+    "optional_grants": [],
+    "source_policy_ids": [
+      "example.docs-fixture:policy"
+    ],
+    "files_index_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "publisher_identity": "fixture-only-unverified",
+    "dependencies": []
+  }
+}

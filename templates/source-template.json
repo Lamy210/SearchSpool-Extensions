@@ -1,0 +1,26 @@
+{
+  "source_id": "your.extension:docs",
+  "category": "docs",
+  "canonical_authority": "example.com",
+  "approved_adapter_id": "your-adapter-id",
+  "allowed_data_class": "public",
+  "permission_status": "unknown",
+  "policy_ref": "your.extension:policy",
+  "license": "MIT",
+  "terms_ref": "https://example.com/terms",
+  "retrieval": "text-read",
+  "retention": {
+    "mode": "metadata-only",
+    "max_age_seconds": 86400
+  },
+  "disclosure": "operator-only",
+  "freshness": {
+    "max_age_seconds": 86400
+  },
+  "max_limits": {
+    "max_results": 10,
+    "max_bytes": 65536,
+    "timeout_ms": 5000
+  },
+  "transport_policy": "core-default"
+}

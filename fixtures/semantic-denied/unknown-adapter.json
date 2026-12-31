@@ -1,0 +1,32 @@
+{
+  "id": "unknown-adapter",
+  "record": "source",
+  "shape_valid": true,
+  "semantic_expect": "DENIED",
+  "value": {
+    "source_id": "example.docs-fixture:docs",
+    "category": "docs",
+    "canonical_authority": "fixture.invalid",
+    "approved_adapter_id": "not-registered",
+    "allowed_data_class": "authorized-local",
+    "permission_status": "unknown",
+    "policy_ref": "example.docs-fixture:policy",
+    "license": "MIT",
+    "terms_ref": "fixtures/terms.txt",
+    "retrieval": "text-read",
+    "retention": {
+      "mode": "metadata-only",
+      "max_age_seconds": 3600
+    },
+    "disclosure": "operator-only",
+    "freshness": {
+      "max_age_seconds": 3600
+    },
+    "max_limits": {
+      "max_results": 10,
+      "max_bytes": 10240,
+      "timeout_ms": 2000
+    },
+    "transport_policy": "local-only"
+  }
+}
