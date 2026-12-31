@@ -1,0 +1,16 @@
+{
+  "id": "your.extension:default",
+  "extension_ids": [
+    "your.extension"
+  ],
+  "source_ids": [
+    "your.extension:docs"
+  ],
+  "ranking_preset_id": "core-default",
+  "budget_class": "small",
+  "language": "en",
+  "filters": {
+    "freshness_days": 7,
+    "max_results": 10
+  }
+}

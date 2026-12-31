@@ -34,4 +34,4 @@ curl -sL "$FIXTURE_URL" -o fixtures.json
 Core p0-fixtures.json の構成（19件、確認日 2026-12-31）:
 - 4件: shape valid、期待通り受理（`positive-manifest`, `positive-source`, `positive-profile`, `positive-fileIndex`）
 - 11件: shape invalid、期待通り拒否（例: `unknown-capability`, `self-authorization`, `worker-in-P0`, `bad-digest`）
-- 4件: shape は valid だが意味的規則で拒否すべきケース（例: `unknown-adapter`, `unowned-source`, `path-normalization-required`, `undeclared-grant`）。fixture に `semantic_expect` フィールドは存在せず、拒否理由は `id` と `value` の内容から導出する。Core の構造検査だけでは拒否されないため、semantic gate が必須であることを示す。
+- 4件: shape は valid だが `semantic_expect: "DENIED"`（例: `unknown-adapter`, `unowned-source`, `path-normalization-required`, `undeclared-grant`）。Core の構造検査だけでは拒否されないため、semantic gate が必須であることを示す。

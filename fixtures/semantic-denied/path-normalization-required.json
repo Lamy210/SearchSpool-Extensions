@@ -1,0 +1,15 @@
+{
+  "id": "path-normalization-required",
+  "record": "fileIndex",
+  "shape_valid": true,
+  "semantic_expect": "DENIED",
+  "value": {
+    "files": [
+      {
+        "path": "../fixture",
+        "size_bytes": 0,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ]
+  }
+}

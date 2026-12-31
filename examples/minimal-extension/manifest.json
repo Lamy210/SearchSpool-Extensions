@@ -1,0 +1,27 @@
+{
+  "id": "example.minimal",
+  "version": "0.1.0",
+  "schema_version": "0.1.0",
+  "contract_version": "0.1.0",
+  "core_range": "=0.0.0-fixture",
+  "license": "MIT",
+  "entry_kind": "declarative",
+  "capabilities": [
+    "source.declare",
+    "profile.select",
+    "provider.search"
+  ],
+  "required_grants": [
+    {
+      "capability": "provider.search",
+      "source_id": "example.minimal:docs"
+    }
+  ],
+  "optional_grants": [],
+  "source_policy_ids": [
+    "example.minimal:policy"
+  ],
+  "files_index_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "publisher_identity": "example-minimal-publisher",
+  "dependencies": []
+}
