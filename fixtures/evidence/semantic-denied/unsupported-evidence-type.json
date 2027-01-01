@@ -1,0 +1,16 @@
+{
+  "id": "unsupported-evidence-type",
+  "record": "adapter-capability",
+  "shape_valid": true,
+  "semantic_expect": "DENIED",
+  "value": {
+    "adapter_id": "fixture-local-docs",
+    "supported_evidence_types": ["public-docs", "onion-crawled"],
+    "supported_transports": ["https", "file"],
+    "max_results_per_query": 50,
+    "supports_verification": true,
+    "supports_freshness_check": true,
+    "notes": "Claims support for non-P0 evidence type"
+  },
+  "note": "Adapter claims support for 'onion-crawled' which is not in P0 enum (E3.1 scope)"
+}

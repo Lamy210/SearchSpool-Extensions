@@ -1,0 +1,27 @@
+{
+  "id": "valid-cross-search-result",
+  "record": "cross-search-result",
+  "shape_valid": true,
+  "value": {
+    "query_id": "q-20270101-001",
+    "timestamp": "2027-01-01T10:30:00Z",
+    "results": [
+      {
+        "result_id": "r-001",
+        "evidence_ids": ["pub:rfc9110-http-semantics", "local:test-manifest-sample"],
+        "snippet": "HTTP semantics defined in RFC 9110...",
+        "relevance_score": 0.92,
+        "source_type": "mixed",
+        "warnings": []
+      }
+    ],
+    "metadata": {
+      "total_sources_searched": 3,
+      "sources_with_results": 2,
+      "sources_failed": 0,
+      "degraded": false,
+      "mcp_compatible": true
+    }
+  },
+  "note": "Valid cross-search result with mixed sources"
+}

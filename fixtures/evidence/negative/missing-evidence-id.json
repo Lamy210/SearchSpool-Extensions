@@ -1,0 +1,29 @@
+{
+  "id": "missing-evidence-id",
+  "record": "evidence-metadata",
+  "shape_valid": false,
+  "value": {
+    "source_id": "ietf:rfc-archive",
+    "version": "1.0.0",
+    "retrieved_at": "2027-01-01T10:00:00Z",
+    "origin": {
+      "type": "public-docs",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "transport": "https"
+    },
+    "retention": {
+      "expires_at": null,
+      "disclosure_allowed": true
+    },
+    "verification": {
+      "status": "verified",
+      "digest": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2",
+      "last_checked_at": "2027-01-01T09:00:00Z"
+    },
+    "completeness": {
+      "has_required_metadata": true,
+      "missing_fields": []
+    }
+  },
+  "note": "Missing required evidence_id field"
+}

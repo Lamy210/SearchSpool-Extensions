@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://searchspool-extensions.local/schemas/adapter-capability.schema.json",
+  "title": "Adapter Capability Declaration",
+  "description": "E1.4 adapter capability contract (EX-15). P0 declarative-only.",
+  "type": "object",
+  "required": [
+    "adapter_id",
+    "supported_evidence_types",
+    "supported_transports",
+    "max_results_per_query",
+    "supports_verification",
+    "supports_freshness_check"
+  ],
+  "properties": {
+    "adapter_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Core approved adapter ID"
+    },
+    "supported_evidence_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "At least one evidence type required; semantic gate validates enum values"
+    },
+    "supported_transports": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["https", "file", "core-adapter"]
+      },
+      "minItems": 1
+    },
+    "max_results_per_query": { "type": "integer", "minimum": 1 },
+    "supports_verification": { "type": "boolean" },
+    "supports_freshness_check": { "type": "boolean" },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": false
+}

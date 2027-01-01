@@ -19,5 +19,8 @@ Core [interface-contract.md](https://github.com/Lamy210/SearchSpool/blob/3d09342
 | `source-registry.schema.json` | E1.3 source registry entry 契約（permission_status, provenance, safety_declaration） | JSON Schema 2020-12 |
 | `profile-registry.schema.json` | E1.3 profile registry entry 契約（source_ids, capabilities, budget_limits） | JSON Schema 2020-12 |
 | `operator-policy.schema.json` | E1.3 operator policy 契約（core_safety_binding, opt-in-only） | JSON Schema 2020-12 |
+| `evidence-metadata.schema.json` | E1.4 evidence metadata 契約（origin, verification, completeness, retention） | JSON Schema 2020-12 |
+| `cross-search-result.schema.json` | E1.4 cross-search result envelope 契約（results, metadata, mcp_compatible） | JSON Schema 2020-12 |
+| `adapter-capability.schema.json` | E1.4 adapter capability declaration 契約（supported_evidence_types, supported_transports） | JSON Schema 2020-12 |
 
-これらの schema は `scripts/validate-lifecycle.sh` で検証され、`run-all-checks.sh` セクション 3.5 に統合されている。
+これらの schema は `scripts/validate-lifecycle.sh`, `scripts/validate-registry.sh`, `scripts/validate-evidence.sh` で検証され、`run-all-checks.sh` セクション 3.5〜3.7 に統合されている。

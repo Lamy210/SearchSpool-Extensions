@@ -10,6 +10,7 @@ Verification entry points. All are pure read-only checks against committed artif
 | `validate-semantic.sh` | Semantic gate (adapter registry / source ownership / path normalization / grant declaration). `--suite` is self-verifying. | No | Node.js 18+ |
 | `validate-lifecycle.sh` | E1.2 lifecycle dry-run contract validation (state transitions / permission delta / revocation). `--suite` is self-verifying against 16 fixtures. | No | bash + Node.js 18+ |
 | `validate-registry.sh` | E1.3 registry & operator policy validation (adapter registration / source cross-ref / budget / risk / permission). `--suite` is self-verifying against 11 fixtures. | No | bash + Node.js 18+ |
+| `validate-evidence.sh` | E1.4 evidence & cross-search contract validation (source registration / verification status / disclosure restriction / adapter capability / MCP compatibility). `--suite` is self-verifying against 12 fixtures. | No | bash + Node.js 18+ |
 
 ## Envelope unwrapping
 
