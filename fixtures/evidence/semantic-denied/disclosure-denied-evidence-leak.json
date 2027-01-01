@@ -1,0 +1,28 @@
+{
+  "id": "disclosure-denied-evidence-leak",
+  "record": "cross-search-result",
+  "shape_valid": true,
+  "semantic_expect": "DENIED",
+  "value": {
+    "query_id": "q-leak-test",
+    "timestamp": "2027-01-01T10:30:00Z",
+    "results": [
+      {
+        "result_id": "r-leak-001",
+        "evidence_ids": ["operator-only:sensitive-doc"],
+        "snippet": "Sensitive content that should not be public...",
+        "relevance_score": 0.85,
+        "source_type": "public-docs",
+        "warnings": []
+      }
+    ],
+    "metadata": {
+      "total_sources_searched": 1,
+      "sources_with_results": 1,
+      "sources_failed": 0,
+      "degraded": false,
+      "mcp_compatible": true
+    }
+  },
+  "note": "Cross-search result contains evidence with disclosure_allowed=false (EV-06)"
+}

@@ -8,7 +8,7 @@ Mirror of Core `p0-fixtures.json` (commit `3d093428fb970bdec251f5289d8b7447f7673
 | `negative/` | 11 | false | — | ajv FAIL |
 | `semantic-denied/` | 4 | true | `"DENIED"` | ajv PASS, semantic FAIL |
 
-Total: **19 cases** (E1.1 manifest) + **16 cases** (E1.2 lifecycle).
+Total: **19 cases** (E1.1 manifest) + **16 cases** (E1.2 lifecycle) + **11 cases** (E1.3 registry) + **12 cases** (E1.4 evidence).
 
 ## Lifecycle fixtures (E1.2)
 
@@ -33,6 +33,16 @@ Total: **16 lifecycle cases**. Validated by `scripts/validate-lifecycle.sh --sui
 | `registry/semantic-denied/` | 5 | true | DENIED by registry/policy rules |
 
 Total: **11 registry cases**. Validated by `scripts/validate-registry.sh --suite`.
+
+## Evidence fixtures (E1.4)
+`fixtures/evidence/` contains evidence metadata, cross-search result, and adapter capability envelopes.
+| Directory | Count | shape_valid | Expected result |
+|---|---|---|---|
+| `evidence/positive/` | 4 | true | ajv PASS, semantic PASS |
+| `evidence/negative/` | 3 | false | ajv FAIL (expected) |
+| `evidence/semantic-denied/` | 5 | true | DENIED by evidence/contract rules |
+
+Total: **12 evidence cases**. Validated by `scripts/validate-evidence.sh --suite`.
 
 ## Source of truth
 

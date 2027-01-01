@@ -1,0 +1,31 @@
+{
+  "id": "incomplete-evidence-auto-promote",
+  "record": "evidence-metadata",
+  "shape_valid": true,
+  "semantic_expect": "DENIED",
+  "value": {
+    "evidence_id": "pub:test-incomplete",
+    "source_id": "ietf:rfc-archive",
+    "version": "1.0.0",
+    "retrieved_at": "2027-01-01T10:00:00Z",
+    "origin": {
+      "type": "public-docs",
+      "url": "https://example.com/doc",
+      "transport": "https"
+    },
+    "retention": {
+      "expires_at": null,
+      "disclosure_allowed": true
+    },
+    "verification": {
+      "status": "unverified",
+      "digest": null,
+      "last_checked_at": null
+    },
+    "completeness": {
+      "has_required_metadata": false,
+      "missing_fields": ["verification.digest", "verification.last_checked_at"]
+    }
+  },
+  "note": "Incomplete evidence must not be auto-promoted to trusted (EX-04)"
+}

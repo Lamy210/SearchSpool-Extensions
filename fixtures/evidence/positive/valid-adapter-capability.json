@@ -1,0 +1,15 @@
+{
+  "id": "valid-adapter-capability",
+  "record": "adapter-capability",
+  "shape_valid": true,
+  "value": {
+    "adapter_id": "fixture-local-docs",
+    "supported_evidence_types": ["public-docs", "local-fixture"],
+    "supported_transports": ["https", "file"],
+    "max_results_per_query": 50,
+    "supports_verification": true,
+    "supports_freshness_check": true,
+    "notes": "Core approved adapter for P0 validation"
+  },
+  "note": "Valid adapter capability declaration"
+}

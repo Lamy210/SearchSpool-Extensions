@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://searchspool-extensions.local/schemas/evidence-metadata.schema.json",
+  "title": "Evidence Metadata",
+  "description": "E1.4 evidence metadata contract (EX-04). P0 declarative-only.",
+  "type": "object",
+  "required": [
+    "evidence_id",
+    "source_id",
+    "version",
+    "retrieved_at",
+    "origin",
+    "retention",
+    "verification",
+    "completeness"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*:[a-z0-9][a-z0-9._-]*$",
+      "description": "Namespace:name identifier"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*:[a-z0-9][a-z0-9._-]*$",
+      "description": "Must reference E1.3 registered source"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semver version"
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "origin": {
+      "type": "object",
+      "required": ["type", "url", "transport"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["public-docs", "local-fixture", "synthetic", "unknown"]
+        },
+        "url": { "type": ["string", "null"] },
+        "transport": {
+          "type": "string",
+          "enum": ["https", "file", "core-adapter", "unknown"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "retention": {
+      "type": "object",
+      "required": ["expires_at", "disclosure_allowed"],
+      "properties": {
+        "expires_at": { "type": ["string", "null"], "format": "date-time" },
+        "disclosure_allowed": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "verification": {
+      "type": "object",
+      "required": ["status", "digest", "last_checked_at"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["verified", "unverified", "stale", "invalid"]
+        },
+        "digest": {
+          "type": ["string", "null"],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "last_checked_at": { "type": ["string", "null"], "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+    "completeness": {
+      "type": "object",
+      "required": ["has_required_metadata", "missing_fields"],
+      "properties": {
+        "has_required_metadata": { "type": "boolean" },
+        "missing_fields": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
