@@ -1,0 +1,19 @@
+{
+  "id": "unregistered-source-in-profile",
+  "record": "profile-registry",
+  "shape_valid": true,
+  "semantic_expect": "DENIED",
+  "value": {
+    "profile_id": "example:bad-profile",
+    "description": "Profile referencing unregistered source",
+    "source_ids": ["example:nonexistent-source"],
+    "required_capabilities": ["profile.select"],
+    "optional_capabilities": [],
+    "budget_limits": {
+      "tokens_per_day": 1000,
+      "requests_per_hour": 50
+    },
+    "operator_policy_ref": "default-policy-v1"
+  },
+  "note": "source_ids contains 'example:nonexistent-source' which is not registered; semantic gate denies"
+}

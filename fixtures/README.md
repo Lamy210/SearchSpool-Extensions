@@ -24,6 +24,16 @@ Total: **19 cases** (E1.1 manifest) + **16 cases** (E1.2 lifecycle).
 
 Total: **16 lifecycle cases**. Validated by `scripts/validate-lifecycle.sh --suite`.
 
+## Registry fixtures (E1.3)
+`fixtures/registry/` contains source/profile/operator-policy registry entry envelopes.
+| Directory | Count | shape_valid | Expected result |
+|---|---|---|---|
+| `registry/positive/` | 3 | true | ajv PASS, semantic PASS |
+| `registry/negative/` | 3 | false | ajv FAIL (expected) |
+| `registry/semantic-denied/` | 5 | true | DENIED by registry/policy rules |
+
+Total: **11 registry cases**. Validated by `scripts/validate-registry.sh --suite`.
+
 ## Source of truth
 
 These files are **generated** by extracting `cases[*]` from Core's `p0-fixtures.json`. If Core updates its fixtures, re-run the extraction rather than hand-editing:

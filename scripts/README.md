@@ -9,6 +9,7 @@ Verification entry points. All are pure read-only checks against committed artif
 | `validate-manifest.sh` | Shape validation against Core P0 schema (JSON Schema 2020-12). Accepts multiple files. | First run only (npx fetches `ajv-cli@5.0.0`) | Node.js 18+ |
 | `validate-semantic.sh` | Semantic gate (adapter registry / source ownership / path normalization / grant declaration). `--suite` is self-verifying. | No | Node.js 18+ |
 | `validate-lifecycle.sh` | E1.2 lifecycle dry-run contract validation (state transitions / permission delta / revocation). `--suite` is self-verifying against 16 fixtures. | No | bash + Node.js 18+ |
+| `validate-registry.sh` | E1.3 registry & operator policy validation (adapter registration / source cross-ref / budget / risk / permission). `--suite` is self-verifying against 11 fixtures. | No | bash + Node.js 18+ |
 
 ## Envelope unwrapping
 

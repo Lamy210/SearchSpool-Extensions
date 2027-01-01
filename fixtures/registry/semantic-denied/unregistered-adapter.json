@@ -1,0 +1,30 @@
+{
+  "id": "unregistered-adapter",
+  "record": "source-registry",
+  "shape_valid": true,
+  "semantic_expect": "DENIED",
+  "value": {
+    "source_id": "example:unknown-adapter-docs",
+    "adapter_id": "not-in-core-list",
+    "permission_status": "verified",
+    "license": {
+      "type": "CC-BY-4.0",
+      "acquisition_verified_at": "2027-01-01T00:00:00Z",
+      "retention_until": "2028-01-01T00:00:00Z",
+      "disclosure_allowed": true
+    },
+    "provenance": {
+      "authority": "example.org",
+      "freshness_policy": "max-age-hours",
+      "last_verified_at": "2027-01-01T00:00:00Z"
+    },
+    "safety_declaration": {
+      "respects_core_transport": true,
+      "respects_core_budget": true,
+      "respects_core_tor_policy": true,
+      "respects_core_robots": true
+    },
+    "risk_level": "low"
+  },
+  "note": "adapter_id 'not-in-core-list' is not in approved-adapters.json; semantic gate denies"
+}
