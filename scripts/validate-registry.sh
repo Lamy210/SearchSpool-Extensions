@@ -39,13 +39,17 @@ NODE
 }
 
 # Prints "id<TAB>shape_valid<TAB>semantic_expect<TAB>record", or "none" for plain records.
+# NOTE: bash `read` with IFS=<TAB> collapses consecutive tabs (tab is IFS
+# whitespace), so an empty semantic_expect would swallow the record field.
+# Emit '-' as a placeholder for "no semantic expectation" instead.
 read_envelope() {
   node - "$1" <<'NODE'
 const fs = require('fs');
 const raw = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const isFixture = raw && typeof raw === 'object' && 'value' in raw && 'record' in raw;
+const TAB = String.fromCharCode(9);
 if (isFixture) {
-  process.stdout.write([raw.id, raw.shape_valid ? 'true' : 'false', raw.semantic_expect || '', raw.record].join('\t'));
+  process.stdout.write([raw.id, raw.shape_valid ? 'true' : 'false', raw.semantic_expect || '-', raw.record].join(TAB));
 } else {
   process.stdout.write('none');
 }
@@ -77,15 +81,11 @@ const d = JSON.parse(fs.readFileSync(file, 'utf8'));
 const adapters = JSON.parse(fs.readFileSync(adaptersFile, 'utf8')).adapters || [];
 const errors = [];
 
-// Detect record type from the fixture envelope or infer from fields
+// Detect record type from structure
 let recordType = null;
-try {
-  const envelope = JSON.parse(fs.readFileSync(file, 'utf8'));
-  // If this is called with unwrapped value, we need to detect type from structure
-  if ('source_id' in d && 'adapter_id' in d) recordType = 'source-registry';
-  else if ('profile_id' in d && 'source_ids' in d) recordType = 'profile-registry';
-  else if ('policy_id' in d && 'core_safety_binding' in d) recordType = 'operator-policy';
-} catch(e) {}
+if ('source_id' in d && 'adapter_id' in d) recordType = 'source-registry';
+else if ('profile_id' in d && 'source_ids' in d) recordType = 'profile-registry';
+else if ('policy_id' in d && 'core_safety_binding' in d) recordType = 'operator-policy';
 
 if (recordType === 'source-registry') {
   // RG-06: adapter must be in approved list
@@ -97,7 +97,6 @@ if (recordType === 'source-registry') {
     errors.push('high-risk-not-allowed-in-p0');
   }
   // RG-01 / EX-17: unverified source denied when policy disallows
-  // (cross-check with policy is done at profile level; here we flag unknown status)
   if (d.permission_status === 'unknown') {
     errors.push('unverified-source-not-allowed');
   }
@@ -106,7 +105,6 @@ if (recordType === 'source-registry') {
 if (recordType === 'profile-registry') {
   // RG-02: all source_ids must reference registered sources
   // In P0 fixture context, we check against known fixture source IDs
-  // A real implementation would cross-reference the full registry
   const knownSources = ['example:public-docs'];
   for (const sid of d.source_ids) {
     if (!knownSources.includes(sid)) {
@@ -151,7 +149,6 @@ if [[ "${1:-}" == "--suite" ]]; then
         continue
       fi
       IFS=$'\t' read -r id shape_valid semantic_expect record_type <<< "$meta"
-
       case "$semantic_expect" in
         DENIED) n_denied=$((n_denied+1)) ;;
         *)
