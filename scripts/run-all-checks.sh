@@ -71,6 +71,17 @@ else
 fi
 
 echo ""
+echo "=== 3.5 Lifecycle dry-run suite (E1.2) ==="
+if bash scripts/validate-lifecycle.sh --suite > /tmp/lifecycle.out 2>&1; then
+  record PASS "lifecycle suite" "$(tail -1 /tmp/lifecycle.out)"
+else
+  record FAIL "lifecycle suite" "$(tail -1 /tmp/lifecycle.out)"
+  echo "---- lifecycle output ----"
+  cat /tmp/lifecycle.out | sed 's/^/    /'
+  echo "--------------------------"
+fi
+
+echo ""
 echo "=== 4. OpenSpec document structure ==="
 if command -v openspec >/dev/null 2>&1; then
   if openspec validate --strict extension-framework >/tmp/openspec.out 2>&1; then
@@ -85,7 +96,8 @@ fi
 echo ""
 echo "=== 5. Items NOT verified by this baseline (honest UNKNOWNs) ==="
 record UNKNOWN "Signature / trust root"          "E0.3 scope — no runtime or signing implemented"
-record UNKNOWN "CLI dry-run / registry"          "E1.2 / E1.3 scope"
+record UNKNOWN "Lifecycle runtime / CLI"           "E1.2 defines contract only; no runtime or CLI implemented"
+record UNKNOWN "Registry / catalog (E1.3)"         "E1.3 scope — operator policy and source registry not yet defined"
 record UNKNOWN "MCP tool definition stability"   "EX-15 — no tools defined yet"
 record UNKNOWN "Premise gates E0.2/E0.3/E0.4/H1.1" "all open as of $(date -u +%Y-%m-%d); baseline only references pinned Core artifacts"
 record UNKNOWN "CI integration"                  "no workflow defined yet"

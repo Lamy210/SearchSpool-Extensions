@@ -1,0 +1,16 @@
+{
+  "id": "revoke-success",
+  "record": "lifecycle-dry-run",
+  "shape_valid": true,
+  "value": {
+    "action": "revoke",
+    "package_id": "example.docs-fixture",
+    "current_state": "enabled",
+    "target_state": "revoked",
+    "result": "success",
+    "reason": "security",
+    "permission_delta": null,
+    "warnings": []
+  },
+  "note": "Revocation signal transitions enabled package to revoked immediately."
+}

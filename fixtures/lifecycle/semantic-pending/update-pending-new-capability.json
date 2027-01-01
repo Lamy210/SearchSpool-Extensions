@@ -1,0 +1,21 @@
+{
+  "id": "update-pending-new-capability",
+  "record": "lifecycle-dry-run",
+  "shape_valid": true,
+  "semantic_expect": "PENDING",
+  "value": {
+    "action": "update",
+    "package_id": "example.docs-fixture",
+    "current_state": "enabled",
+    "target_state": "update-pending",
+    "result": "pending-approval",
+    "reason": "permission-expansion:source.declare.private-api",
+    "permission_delta": {
+      "added": ["source.declare.private-api"],
+      "removed": [],
+      "unchanged": ["source.declare", "profile.select"]
+    },
+    "warnings": []
+  },
+  "note": "Update with new capability requires explicit operator approval before applying."
+}

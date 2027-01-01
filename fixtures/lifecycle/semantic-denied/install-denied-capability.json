@@ -1,0 +1,17 @@
+{
+  "id": "install-denied-capability",
+  "record": "lifecycle-dry-run",
+  "shape_valid": true,
+  "semantic_expect": "DENIED",
+  "value": {
+    "action": "install",
+    "package_id": "example.docs-fixture",
+    "current_state": "uninstalled",
+    "target_state": null,
+    "result": "denied",
+    "reason": "unapproved-capability:source.declare.private-api",
+    "permission_delta": null,
+    "warnings": []
+  },
+  "note": "Install denied because manifest declares unapproved capability."
+}

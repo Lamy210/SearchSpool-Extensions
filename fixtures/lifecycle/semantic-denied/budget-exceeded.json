@@ -1,0 +1,17 @@
+{
+  "id": "budget-exceeded",
+  "record": "lifecycle-dry-run",
+  "shape_valid": true,
+  "semantic_expect": "DENIED",
+  "value": {
+    "action": "update",
+    "package_id": "example.docs-fixture",
+    "current_state": "enabled",
+    "target_state": null,
+    "result": "denied",
+    "reason": "budget-exceeded:requested=1500,limit=1000",
+    "permission_delta": null,
+    "warnings": []
+  },
+  "note": "Profile override exceeds operator budget limit."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "remove-success",
+  "record": "lifecycle-dry-run",
+  "shape_valid": true,
+  "value": {
+    "action": "remove",
+    "package_id": "example.docs-fixture",
+    "current_state": "enabled",
+    "target_state": "uninstalled",
+    "result": "success",
+    "reason": null,
+    "permission_delta": {
+      "added": [],
+      "removed": ["source.declare", "profile.select", "provider.search"],
+      "unchanged": []
+    },
+    "warnings": ["all local metadata will be deleted"]
+  },
+  "note": "Remove deletes all local metadata and returns to uninstalled."
+}
