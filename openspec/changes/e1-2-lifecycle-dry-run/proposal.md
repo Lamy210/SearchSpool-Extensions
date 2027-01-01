@@ -8,7 +8,7 @@ EX-12（明示的な権限と構成）、EX-14（ライフサイクルと更新�
 ## What
 - ライフサイクル操作の状態遷移モデルと dry-run 出力フォーマットの仕様を定義する。
 - 権限拡大更新時の承認待ち挙動、撤回/失効通知の metadata schema を規定する。
-- EX-12/14/19 のシナリオに対応する検証 fixture（positive / negative / semantic_denied）を作成する。
+- EX-12/14/19 のシナリオに対応する検証 fixture を作成する。dry-run の `denied` / `blocked` / `pending-approval` は正当な出力なので、E1.1 の「negative = ajv が形状拒否」とは区別し、semantic-denied / semantic-blocked / semantic-pending に分類する（design.md の分類表）。
 - E1.1 と同様の shape + semantic ゲート方式で fixture を自動検証するスクリプトを提供する。
 - P0 の制約（language-neutral、ランタイムなし、宣言的 JSON のみ）を維持する。
 

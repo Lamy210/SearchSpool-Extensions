@@ -31,13 +31,18 @@
 
 #### Scenario: revocation of enabled package
 - **GIVEN** パッケージが enabled 状態
-- **WHEN** catalog から撤回信号を受信
-- **THEN** 状態は `revoked` に遷移、dry-run は `{"result":"blocked","reason":"revoked:security"}` を返す
+- **WHEN** catalog から撤回信号を受信（`revoke --dry-run`）
+- **THEN** `{"action":"revoke","current_state":"enabled","target_state":"revoked","result":"success","reason":"security"}` を返し、適用時は即座に revoked へ遷移する
 
 #### Scenario: transition from revoked is blocked
 - **GIVEN** パッケージが revoked 状態
 - **WHEN** `enable` または `update` を試行
 - **THEN** `{"result":"blocked","reason":"cannot-transition-from-revoked"}` を返し、状態変更しない
+
+#### Scenario: revoke on already revoked package is idempotent
+- **GIVEN** パッケージが revoked 状態
+- **WHEN** `revoke --dry-run` を再実行
+- **THEN** `{"action":"revoke","current_state":"revoked","target_state":"revoked","result":"success"}` を返す（no-op）
 
 ### Requirement: LC-04 設定上書きの権限内制限（EX-12）
 設定上書きは（SHALL）現在の実効権限内のみで許可され、未許可 source や budget 上限超過を含む場合は拒否しなければならない。

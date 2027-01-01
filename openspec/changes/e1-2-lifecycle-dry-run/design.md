@@ -24,10 +24,23 @@ disabled    → enabled      : operator re-enable
 enabled     → update-pending : new version with permission delta
 update-pending → enabled   : operator approve new permissions
 update-pending → enabled   : operator reject (keep old version)
-enabled     → revoked      : catalog revocation signal
-*           → revoked      : mandatory revocation override
-revoked     → *            : BLOCKED (cannot transition out)
+enabled     → revoked      : revoke (catalog revocation signal)
+*           → revoked      : revoke (mandatory revocation override)
+revoked     → *            : BLOCKED (revoke を除く全 action。再撤回は no-op で success)
 ```
+
+### action と遷移の対応
+| action | 許可される current_state | target_state |
+|---|---|---|
+| `install` | uninstalled | staged |
+| `enable` | staged / disabled | enabled |
+| `disable` | enabled | disabled |
+| `update` | enabled | enabled（権限差分なし）/ update-pending（権限拡大） |
+| `rollback` | enabled | enabled |
+| `remove` | uninstalled 以外すべて | uninstalled |
+| `revoke` | すべて | revoked |
+
+`revoked` に対する `revoke` 以外の action は常に `blocked`（reason: `cannot-transition-from-revoked`）。上記以外の組み合わせも `blocked`（reason: `invalid-transition:<action>:<current_state>`）。
 
 ## Dry-Run 出力フォーマット
 
@@ -35,7 +48,7 @@ dry-run は以下の JSON 構造を返す：
 
 ```json
 {
-  "action": "install | enable | disable | update | rollback | remove",
+  "action": "install | enable | disable | update | rollback | remove | revoke",
   "package_id": "string",
   "current_state": "uninstalled | staged | enabled | disabled | revoked | update-pending",
   "target_state": "string | null",
@@ -57,6 +70,29 @@ dry-run は以下の JSON 構造を返す：
 | `denied` | 権限制御または policy により拒否 |
 | `blocked` | 撤回済みなど永久ブロック |
 | `pending-approval` | 権限拡大のため operator 承認待ち |
+
+### reason の形式（機械可読プレフィックス）
+| result | reason 形式 | 例 |
+|---|---|---|
+| `success`（install / enable / disable / update / rollback / remove） | null | — |
+| `success`（revoke） | 撤回理由 enum をそのまま返す | `security` |
+| `denied` | `unapproved-capability:<capability>` / `unapproved-source:<source_id>` / `budget-exceeded:requested=<n>,limit=<n>` | `budget-exceeded:requested=1500,limit=1000` |
+| `blocked` | `cannot-transition-from-revoked` / `invalid-transition:<action>:<current_state>` | `invalid-transition:disable:staged` |
+| `pending-approval` | `permission-expansion:<capability>` | `permission-expansion:source.declare.private-api` |
+
+## Fixture 分類（E1.1 envelope の踏襲と拡張）
+
+lifecycle fixture も E1.1 と同じ envelope `{id, record, shape_valid, value, semantic_expect?, note?}` を用いる。ただし **dry-run 出力は `denied` / `blocked` / `pending-approval` でも正当な JSON** であるため、これらを E1.1 の「negative（ajv が形状拒否すべき）」に分類してはならない。
+
+| 分類 | shape_valid | semantic_expect | 期待挙動 |
+|---|---|---|---|
+| positive | true | — | ajv PASS、semantic PASS（result=success） |
+| negative | false | — | ajv FAIL（不正 action、必須キー欠落など真の形状違反のみ） |
+| semantic-denied | true | `"DENIED"` | ajv PASS、result=denied |
+| semantic-blocked | true | `"BLOCKED"` | ajv PASS、result=blocked |
+| semantic-pending | true | `"PENDING"` | ajv PASS、result=pending-approval |
+
+`--suite` の期待結果はディレクトリ名ではなく fixture 自身の `shape_valid` / `semantic_expect` から導出する（E1.1 PR #5 の規約を踏襲）。
 
 ## 権限モデル（EX-12）
 
