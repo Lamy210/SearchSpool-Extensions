@@ -7,3 +7,14 @@ Core [interface-contract.md](https://github.com/Lamy210/SearchSpool/blob/3d09342
 - [Core P0 fixtures](https://github.com/Lamy210/SearchSpool/blob/3d093428fb970bdec251f5289d8b7447f7673d1d/openspec/changes/extension-host-contract/contracts/p0-fixtures.json)
 - [Core Gate説明](https://github.com/Lamy210/SearchSpool/blob/3d093428fb970bdec251f5289d8b7447f7673d1d/openspec/changes/extension-host-contract/contracts/README.md)
 - [第三者workflow](../docs/third-party-workflow.md)のCore commit/digestがdraftレビューの基準。構造検証とsemantic/trust/operator判定は独立。19件のshape試験のみ合格、semantic/runtimeは未検証。
+
+## Local contracts (E1.2+)
+
+以下の schema は本リポジトリ独自の契約であり、Core の pinned snapshot (`metadata/`) とは分離して管理する。Core digest 検証の対象には含めない。
+
+| File | Purpose | Schema version |
+|---|---|---|
+| `lifecycle-dry-run.schema.json` | E1.2 lifecycle dry-run 出力フォーマット（7 action, 6 state, 4 result） | JSON Schema 2020-12 |
+| `revocation-metadata.schema.json` | E1.2 撤回 metadata 契約（package_id, version, revoked_at, reason, detail, digest） | JSON Schema 2020-12 |
+
+これらの schema は `scripts/validate-lifecycle.sh` で検証され、`run-all-checks.sh` セクション 3.5 に統合されている。
