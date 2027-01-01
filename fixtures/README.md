@@ -8,7 +8,21 @@ Mirror of Core `p0-fixtures.json` (commit `3d093428fb970bdec251f5289d8b7447f7673
 | `negative/` | 11 | false | — | ajv FAIL |
 | `semantic-denied/` | 4 | true | `"DENIED"` | ajv PASS, semantic FAIL |
 
-Total: **19 cases**.
+Total: **19 cases** (E1.1 manifest) + **16 cases** (E1.2 lifecycle).
+
+## Lifecycle fixtures (E1.2)
+
+`fixtures/lifecycle/` contains dry-run output envelopes for the lifecycle contract.
+
+| Directory | Count | shape_valid | Expected result |
+|---|---|---|---|
+| `lifecycle/positive/` | 6 | true | ajv PASS, contract invariants PASS |
+| `lifecycle/negative/` | 3 | false | ajv FAIL (expected) |
+| `lifecycle/semantic-denied/` | 3 | true | DENIED by permission/policy |
+| `lifecycle/semantic-blocked/` | 3 | true | BLOCKED (revoked or invalid transition) |
+| `lifecycle/semantic-pending/` | 1 | true | PENDING (approval required) |
+
+Total: **16 lifecycle cases**. Validated by `scripts/validate-lifecycle.sh --suite`.
 
 ## Source of truth
 

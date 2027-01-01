@@ -1,0 +1,20 @@
+{
+  "id": "install-success",
+  "record": "lifecycle-dry-run",
+  "shape_valid": true,
+  "value": {
+    "action": "install",
+    "package_id": "example.docs-fixture",
+    "current_state": "uninstalled",
+    "target_state": "staged",
+    "result": "success",
+    "reason": null,
+    "permission_delta": {
+      "added": ["source.declare", "profile.select", "provider.search"],
+      "removed": [],
+      "unchanged": []
+    },
+    "warnings": []
+  },
+  "note": "Valid install dry-run: manifest passed shape+semantic gate, transitions to staged."
+}

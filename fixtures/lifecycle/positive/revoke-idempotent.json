@@ -1,0 +1,16 @@
+{
+  "id": "revoke-idempotent",
+  "record": "lifecycle-dry-run",
+  "shape_valid": true,
+  "value": {
+    "action": "revoke",
+    "package_id": "example.docs-fixture",
+    "current_state": "revoked",
+    "target_state": "revoked",
+    "result": "success",
+    "reason": "security",
+    "permission_delta": null,
+    "warnings": []
+  },
+  "note": "Revoke on already-revoked package is a no-op that returns success."
+}

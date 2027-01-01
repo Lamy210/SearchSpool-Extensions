@@ -1,0 +1,16 @@
+{
+  "id": "invalid-action",
+  "record": "lifecycle-dry-run",
+  "shape_valid": false,
+  "value": {
+    "action": "deploy",
+    "package_id": "example.docs-fixture",
+    "current_state": "uninstalled",
+    "target_state": "staged",
+    "result": "success",
+    "reason": null,
+    "permission_delta": null,
+    "warnings": []
+  },
+  "note": "Invalid action enum value 'deploy' — not in allowed set."
+}

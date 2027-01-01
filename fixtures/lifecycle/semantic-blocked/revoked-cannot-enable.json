@@ -1,0 +1,17 @@
+{
+  "id": "revoked-cannot-enable",
+  "record": "lifecycle-dry-run",
+  "shape_valid": true,
+  "semantic_expect": "BLOCKED",
+  "value": {
+    "action": "enable",
+    "package_id": "example.docs-fixture",
+    "current_state": "revoked",
+    "target_state": null,
+    "result": "blocked",
+    "reason": "cannot-transition-from-revoked",
+    "permission_delta": null,
+    "warnings": []
+  },
+  "note": "Enable blocked on revoked package — permanent state."
+}

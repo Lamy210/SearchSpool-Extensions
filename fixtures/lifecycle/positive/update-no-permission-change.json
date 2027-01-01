@@ -1,0 +1,20 @@
+{
+  "id": "update-no-permission-change",
+  "record": "lifecycle-dry-run",
+  "shape_valid": true,
+  "value": {
+    "action": "update",
+    "package_id": "example.docs-fixture",
+    "current_state": "enabled",
+    "target_state": "enabled",
+    "result": "success",
+    "reason": null,
+    "permission_delta": {
+      "added": [],
+      "removed": [],
+      "unchanged": ["source.declare", "profile.select"]
+    },
+    "warnings": []
+  },
+  "note": "Update with no permission change applies immediately."
+}

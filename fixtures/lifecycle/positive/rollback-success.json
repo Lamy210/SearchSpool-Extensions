@@ -1,0 +1,20 @@
+{
+  "id": "rollback-success",
+  "record": "lifecycle-dry-run",
+  "shape_valid": true,
+  "value": {
+    "action": "rollback",
+    "package_id": "example.docs-fixture",
+    "current_state": "enabled",
+    "target_state": "enabled",
+    "result": "success",
+    "reason": null,
+    "permission_delta": {
+      "added": [],
+      "removed": ["rank.preset"],
+      "unchanged": ["source.declare", "profile.select"]
+    },
+    "warnings": []
+  },
+  "note": "Rollback to v1.0 restores previous state and reverses permission delta."
+}

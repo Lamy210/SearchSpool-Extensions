@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "E1.2 Lifecycle Dry-Run Output Contract",
+  "description": "Declarative contract for lifecycle dry-run JSON output. P0 only — no runtime or CLI implementation. Validates shape of dry-run responses including permission deltas and revocation.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "enum": ["install", "enable", "disable", "update", "rollback", "remove", "revoke"]
+    },
+    "package_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 97,
+      "pattern": "^[a-z][a-z0-9-]{0,31}\\.[a-z][a-z0-9-]{0,63}$"
+    },
+    "current_state": {
+      "enum": ["uninstalled", "staged", "enabled", "disabled", "revoked", "update-pending"]
+    },
+    "target_state": {
+      "anyOf": [
+        { "enum": ["uninstalled", "staged", "enabled", "disabled", "revoked", "update-pending"] },
+        { "type": "null" }
+      ]
+    },
+    "result": {
+      "enum": ["success", "denied", "blocked", "pending-approval"]
+    },
+    "reason": {
+      "anyOf": [
+        { "type": "string", "minLength": 1, "maxLength": 200 },
+        { "type": "null" }
+      ]
+    },
+    "permission_delta": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "added": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "removed": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "unchanged": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          },
+          "required": ["added", "removed", "unchanged"]
+        },
+        { "type": "null" }
+      ]
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "required": ["action", "package_id", "current_state", "target_state", "result", "reason", "permission_delta", "warnings"]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "missing-required-field",
+  "record": "lifecycle-dry-run",
+  "shape_valid": false,
+  "value": {
+    "action": "install",
+    "current_state": "uninstalled",
+    "target_state": "staged",
+    "result": "success"
+  },
+  "note": "Missing required fields: package_id, reason, permission_delta, warnings."
+}

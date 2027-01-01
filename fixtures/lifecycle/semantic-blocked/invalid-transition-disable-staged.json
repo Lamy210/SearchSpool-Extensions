@@ -1,0 +1,17 @@
+{
+  "id": "invalid-transition-disable-staged",
+  "record": "lifecycle-dry-run",
+  "shape_valid": true,
+  "semantic_expect": "BLOCKED",
+  "value": {
+    "action": "disable",
+    "package_id": "example.docs-fixture",
+    "current_state": "staged",
+    "target_state": null,
+    "result": "blocked",
+    "reason": "invalid-transition:disable:staged",
+    "permission_delta": null,
+    "warnings": []
+  },
+  "note": "Disable is only valid from enabled state; staged cannot be disabled."
+}

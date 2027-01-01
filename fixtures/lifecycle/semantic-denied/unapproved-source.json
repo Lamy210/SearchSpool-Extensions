@@ -1,0 +1,17 @@
+{
+  "id": "unapproved-source",
+  "record": "lifecycle-dry-run",
+  "shape_valid": true,
+  "semantic_expect": "DENIED",
+  "value": {
+    "action": "update",
+    "package_id": "example.docs-fixture",
+    "current_state": "enabled",
+    "target_state": null,
+    "result": "denied",
+    "reason": "unapproved-source:private-db",
+    "permission_delta": null,
+    "warnings": []
+  },
+  "note": "Profile references a source not approved by operator policy."
+}
