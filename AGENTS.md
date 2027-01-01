@@ -19,4 +19,14 @@
 
 ## 検証計画
 
-将来 OpenSpec CLI strict 検証、manifestスキーマ検証、セキュリティfixture、default build回帰、単一ユーザー/単一ホスト境界、30並列・24時間soakを実施する。**本設計だけでは検証済みと見なさない。**
+| 検証項目 | 状態 | 証拠・実行方法 |
+|---|---|---|
+| OpenSpec CLI strict 検証 | ✅ 実施済（2026-12-31） | `openspec validate --strict extension-framework` → valid |
+| manifest スキーマ検証 | ✅ 実施済（2027-01-01） | `bash scripts/run-all-checks.sh` — Core commit 3d093428 の schema/fixture を SHA-256 で固定。templates 3 / examples 3 / positive 4 / semantic-denied 4 が shape valid、negative 11 が期待通り invalid |
+| semantic gate 検証 | ✅ 実施済（2027-01-01） | `bash scripts/validate-semantic.sh --suite` — 19件を自己検証（unexpected=0） |
+| セキュリティ fixture | ⏳ 未実施 | P0 実装待ち。E1.1 の semantic-denied 4件は最小セットにとどまる |
+| default build 回帰 | ⏳ 未実施 | ビルドシステム未定義（P0 は宣言的 JSON のみ） |
+| 単一ユーザー/単一ホスト境界 | ⏳ 未実施 | 実行系なし（P1 以降） |
+| 30並列・24時間 soak | ⏳ 未実施 | P1 以降 |
+
+**✅ は静的検証基盤（templates / fixtures / scripts）が実行され期待どおりだったことを示すにすぎない。本設計だけでは検証済みと見なさない** — 特にセキュリティ fixture / build 回帰 / soak は未実施のまま。範囲外の項目は `run-all-checks.sh` のレポートで UNKNOWN と明示される。

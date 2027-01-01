@@ -41,14 +41,24 @@ The 4 cases in `semantic-denied/` **pass** shape validation (ajv). They are reje
 | `path-normalization-required` | fileIndex contains `path: "../fixture"` with a `..` segment |
 | `undeclared-grant` | `required_grants` asks for `provider.search` but `capabilities` only declares `profile.select` |
 
+## Envelope
+
+Each file is the **complete Core case envelope** (`{id, record, shape_valid, value, ...}`),
+not just the inner value. The validation scripts unwrap `.value` automatically — see
+[scripts/README.md](../scripts/README.md).
+
 ## Running the full matrix
 
 ```bash
-# Shape validation — all 19 files against Core schema
-bash scripts/validate-manifest.sh "fixtures/positive/*.json"      # expect 4 valid
-bash scripts/validate-manifest.sh "fixtures/negative/*.json"      # expect 11 invalid (non-zero exit)
-bash scripts/validate-manifest.sh "fixtures/semantic-denied/*.json"  # expect 4 valid
+bash scripts/run-all-checks.sh    # recommended: one-shot with PASS/FAIL/UNKNOWN report
 
-# Semantic gate — positive + semantic-denied only (negative already fails shape)
+# Or per bucket (multiple file arguments are supported):
+bash scripts/validate-manifest.sh fixtures/positive/*.json          # expect 4 valid
+bash scripts/validate-manifest.sh fixtures/negative/*.json          # expect 11 invalid (non-zero exit)
+bash scripts/validate-manifest.sh fixtures/semantic-denied/*.json   # expect 4 valid
+
+# Semantic gate — self-verifying: the expected outcome comes from each
+# fixture's own shape_valid / semantic_expect fields, never from its
+# directory name. Expect unexpected=0.
 bash scripts/validate-semantic.sh --suite
 ```
