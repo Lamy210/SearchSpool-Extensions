@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://searchspool-extensions.local/schemas/source-registry.schema.json",
+  "title": "Source Registry Entry",
+  "description": "E1.3 source registry entry contract (EX-17). P0 allows only verified public sources.",
+  "type": "object",
+  "required": [
+    "source_id",
+    "adapter_id",
+    "permission_status",
+    "license",
+    "provenance",
+    "safety_declaration",
+    "risk_level"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*:[a-z0-9][a-z0-9._-]*$",
+      "description": "Namespace:name identifier"
+    },
+    "adapter_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Core approved adapter ID"
+    },
+    "permission_status": {
+      "type": "string",
+      "enum": ["unknown", "verified"],
+      "description": "P0 rejects self-declared 'approved' per EX-22"
+    },
+    "license": {
+      "type": "object",
+      "required": ["type", "acquisition_verified_at", "retention_until", "disclosure_allowed"],
+      "properties": {
+        "type": { "type": "string", "minLength": 1 },
+        "acquisition_verified_at": { "type": ["string", "null"], "format": "date-time" },
+        "retention_until": { "type": ["string", "null"], "format": "date-time" },
+        "disclosure_allowed": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["authority", "freshness_policy", "last_verified_at"],
+      "properties": {
+        "authority": { "type": "string", "minLength": 1 },
+        "freshness_policy": { "type": "string", "enum": ["max-age-hours", "on-demand", "unknown"] },
+        "last_verified_at": { "type": ["string", "null"], "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+    "safety_declaration": {
+      "type": "object",
+      "required": [
+        "respects_core_transport",
+        "respects_core_budget",
+        "respects_core_tor_policy",
+        "respects_core_robots"
+      ],
+      "properties": {
+        "respects_core_transport": { "type": "boolean", "const": true },
+        "respects_core_budget": { "type": "boolean", "const": true },
+        "respects_core_tor_policy": { "type": "boolean", "const": true },
+        "respects_core_robots": { "type": "boolean", "const": true }
+      },
+      "additionalProperties": false,
+      "description": "All fields must be true; Core safety cannot be overridden"
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "unknown"],
+      "description": "P0 registry denies 'high' via semantic gate (E3.1 scope)"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional human-readable notes"
+    }
+  },
+  "additionalProperties": false
+}

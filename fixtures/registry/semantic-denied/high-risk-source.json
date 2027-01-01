@@ -1,0 +1,30 @@
+{
+  "id": "high-risk-source",
+  "record": "source-registry",
+  "shape_valid": true,
+  "semantic_expect": "DENIED",
+  "value": {
+    "source_id": "example:onion-docs",
+    "adapter_id": "fixture-local-docs",
+    "permission_status": "verified",
+    "license": {
+      "type": "proprietary",
+      "acquisition_verified_at": "2027-01-01T00:00:00Z",
+      "retention_until": "2028-01-01T00:00:00Z",
+      "disclosure_allowed": false
+    },
+    "provenance": {
+      "authority": "onion.example",
+      "freshness_policy": "on-demand",
+      "last_verified_at": "2027-01-01T00:00:00Z"
+    },
+    "safety_declaration": {
+      "respects_core_transport": true,
+      "respects_core_budget": true,
+      "respects_core_tor_policy": true,
+      "respects_core_robots": true
+    },
+    "risk_level": "high"
+  },
+  "note": "risk_level 'high' is E3.1 scope (Tor/Onion); P0 registry denies via semantic gate"
+}

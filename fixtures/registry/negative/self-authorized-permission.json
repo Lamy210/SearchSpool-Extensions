@@ -1,0 +1,29 @@
+{
+  "id": "self-authorized-permission",
+  "record": "source-registry",
+  "shape_valid": false,
+  "value": {
+    "source_id": "example:self-approved",
+    "adapter_id": "fixture-local-docs",
+    "permission_status": "approved",
+    "license": {
+      "type": "CC-BY-4.0",
+      "acquisition_verified_at": "2027-01-01T00:00:00Z",
+      "retention_until": "2028-01-01T00:00:00Z",
+      "disclosure_allowed": true
+    },
+    "provenance": {
+      "authority": "example.org",
+      "freshness_policy": "max-age-hours",
+      "last_verified_at": "2027-01-01T00:00:00Z"
+    },
+    "safety_declaration": {
+      "respects_core_transport": true,
+      "respects_core_budget": true,
+      "respects_core_tor_policy": true,
+      "respects_core_robots": true
+    },
+    "risk_level": "low"
+  },
+  "note": "permission_status 'approved' is not in enum [unknown, verified]; EX-22 prohibits self-declared approval"
+}

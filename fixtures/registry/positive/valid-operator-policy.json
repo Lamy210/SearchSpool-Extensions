@@ -1,0 +1,21 @@
+{
+  "id": "valid-operator-policy",
+  "record": "operator-policy",
+  "shape_valid": true,
+  "value": {
+    "policy_id": "default-policy-v1",
+    "version": "1.0.0",
+    "core_safety_binding": {
+      "transport_check": "core-enforced",
+      "ssrf_check": "core-enforced",
+      "tor_policy": "core-enforced",
+      "robots_check": "core-enforced",
+      "budget_enforcement": "core-enforced",
+      "cache_permission": "core-enforced"
+    },
+    "source_permission_model": "opt-in-only",
+    "revocation_handling": "immediate-block",
+    "max_risk_level": "medium",
+    "allow_unverified_sources": false
+  }
+}

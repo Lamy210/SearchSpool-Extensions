@@ -16,5 +16,8 @@ Core [interface-contract.md](https://github.com/Lamy210/SearchSpool/blob/3d09342
 |---|---|---|
 | `lifecycle-dry-run.schema.json` | E1.2 lifecycle dry-run 出力フォーマット（7 action, 6 state, 4 result） | JSON Schema 2020-12 |
 | `revocation-metadata.schema.json` | E1.2 撤回 metadata 契約（package_id, version, revoked_at, reason, detail, digest） | JSON Schema 2020-12 |
+| `source-registry.schema.json` | E1.3 source registry entry 契約（permission_status, provenance, safety_declaration） | JSON Schema 2020-12 |
+| `profile-registry.schema.json` | E1.3 profile registry entry 契約（source_ids, capabilities, budget_limits） | JSON Schema 2020-12 |
+| `operator-policy.schema.json` | E1.3 operator policy 契約（core_safety_binding, opt-in-only） | JSON Schema 2020-12 |
 
 これらの schema は `scripts/validate-lifecycle.sh` で検証され、`run-all-checks.sh` セクション 3.5 に統合されている。

@@ -1,0 +1,30 @@
+{
+  "id": "unverified-source-not-allowed",
+  "record": "source-registry",
+  "shape_valid": true,
+  "semantic_expect": "DENIED",
+  "value": {
+    "source_id": "example:unverified-docs",
+    "adapter_id": "fixture-local-docs",
+    "permission_status": "unknown",
+    "license": {
+      "type": "CC-BY-4.0",
+      "acquisition_verified_at": null,
+      "retention_until": null,
+      "disclosure_allowed": true
+    },
+    "provenance": {
+      "authority": "unknown",
+      "freshness_policy": "unknown",
+      "last_verified_at": null
+    },
+    "safety_declaration": {
+      "respects_core_transport": true,
+      "respects_core_budget": true,
+      "respects_core_tor_policy": true,
+      "respects_core_robots": true
+    },
+    "risk_level": "medium"
+  },
+  "note": "permission_status 'unknown' with allow_unverified_sources=false in policy; semantic gate denies"
+}

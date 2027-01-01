@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://searchspool-extensions.local/schemas/operator-policy.schema.json",
+  "title": "Operator Policy",
+  "description": "E1.3 operator policy contract (EX-03, EX-06). Declares Core safety binding; no custom overrides allowed.",
+  "type": "object",
+  "required": [
+    "policy_id",
+    "version",
+    "core_safety_binding",
+    "source_permission_model",
+    "revocation_handling",
+    "max_risk_level",
+    "allow_unverified_sources"
+  ],
+  "properties": {
+    "policy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semver version string"
+    },
+    "core_safety_binding": {
+      "type": "object",
+      "required": [
+        "transport_check",
+        "ssrf_check",
+        "tor_policy",
+        "robots_check",
+        "budget_enforcement",
+        "cache_permission"
+      ],
+      "properties": {
+        "transport_check": { "type": "string", "const": "core-enforced" },
+        "ssrf_check": { "type": "string", "const": "core-enforced" },
+        "tor_policy": { "type": "string", "const": "core-enforced" },
+        "robots_check": { "type": "string", "const": "core-enforced" },
+        "budget_enforcement": { "type": "string", "const": "core-enforced" },
+        "cache_permission": { "type": "string", "const": "core-enforced" }
+      },
+      "additionalProperties": false,
+      "description": "All bindings must be core-enforced; custom implementations rejected by shape gate"
+    },
+    "source_permission_model": {
+      "type": "string",
+      "const": "opt-in-only",
+      "description": "EX-02: only opt-in sources allowed"
+    },
+    "revocation_handling": {
+      "type": "string",
+      "const": "immediate-block",
+      "description": "Revoked packages are immediately blocked"
+    },
+    "max_risk_level": {
+      "type": "string",
+      "enum": ["low", "medium"],
+      "description": "P0 excludes high-risk (E3.1 scope)"
+    },
+    "allow_unverified_sources": {
+      "type": "boolean",
+      "const": false,
+      "description": "EX-17: unverified sources always denied in P0"
+    }
+  },
+  "additionalProperties": false
+}

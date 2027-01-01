@@ -1,0 +1,19 @@
+{
+  "id": "budget-exceeds-policy",
+  "record": "profile-registry",
+  "shape_valid": true,
+  "semantic_expect": "DENIED",
+  "value": {
+    "profile_id": "example:greedy-profile",
+    "description": "Profile exceeding operator policy budget limits",
+    "source_ids": ["example:public-docs"],
+    "required_capabilities": ["profile.select"],
+    "optional_capabilities": [],
+    "budget_limits": {
+      "tokens_per_day": 10000,
+      "requests_per_hour": 500
+    },
+    "operator_policy_ref": "default-policy-v1"
+  },
+  "note": "tokens_per_day=10000 exceeds policy limit of 5000; semantic gate denies with reason budget-exceeded"
+}

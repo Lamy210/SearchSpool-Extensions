@@ -82,6 +82,17 @@ else
 fi
 
 echo ""
+echo "=== 3.6 Registry & operator policy suite (E1.3) ==="
+if bash scripts/validate-registry.sh --suite > /tmp/registry.out 2>&1; then
+  record PASS "registry suite" "$(tail -1 /tmp/registry.out)"
+else
+  record FAIL "registry suite" "$(tail -1 /tmp/registry.out)"
+  echo "---- registry output ----"
+  cat /tmp/registry.out | sed 's/^/    /'
+  echo "--------------------------"
+fi
+
+echo ""
 echo "=== 4. OpenSpec document structure ==="
 if command -v openspec >/dev/null 2>&1; then
   if openspec validate --strict extension-framework >/tmp/openspec.out 2>&1; then
@@ -97,7 +108,8 @@ echo ""
 echo "=== 5. Items NOT verified by this baseline (honest UNKNOWNs) ==="
 record UNKNOWN "Signature / trust root"          "E0.3 scope — no runtime or signing implemented"
 record UNKNOWN "Lifecycle runtime / CLI"           "E1.2 defines contract only; no runtime or CLI implemented"
-record UNKNOWN "Registry / catalog (E1.3)"         "E1.3 scope — operator policy and source registry not yet defined"
+record UNKNOWN "Registry runtime / API"              "E1.3 defines declarative contracts only; no runtime registry server"
+record UNKNOWN "Catalog / marketplace (E3.2)"        "E3.2 scope — separate review required"
 record UNKNOWN "MCP tool definition stability"   "EX-15 — no tools defined yet"
 record UNKNOWN "Premise gates E0.2/E0.3/E0.4/H1.1" "all open as of $(date -u +%Y-%m-%d); baseline only references pinned Core artifacts"
 record UNKNOWN "CI integration"                  "no workflow defined yet"

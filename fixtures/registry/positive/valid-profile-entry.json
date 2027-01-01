@@ -1,0 +1,17 @@
+{
+  "id": "valid-profile-entry",
+  "record": "profile-registry",
+  "shape_valid": true,
+  "value": {
+    "profile_id": "example:basic-search",
+    "description": "Basic public documentation search profile",
+    "source_ids": ["example:public-docs"],
+    "required_capabilities": ["profile.select"],
+    "optional_capabilities": [],
+    "budget_limits": {
+      "tokens_per_day": 3000,
+      "requests_per_hour": 100
+    },
+    "operator_policy_ref": "default-policy-v1"
+  }
+}

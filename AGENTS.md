@@ -25,6 +25,7 @@
 | manifest スキーマ検証 | ✅ 実施済（2027-01-01） | `bash scripts/run-all-checks.sh` — Core commit 3d093428 の schema/fixture を SHA-256 で固定。templates 3 / examples 3 / positive 4 / semantic-denied 4 が shape valid、negative 11 が期待通り invalid |
 | semantic gate 検証 | ✅ 実施済（2027-01-01） | `bash scripts/validate-semantic.sh --suite` — 19件を自己検証（unexpected=0） |
 | lifecycle dry-run 検証 | ✅ 実施済（2027-01-01） | `bash scripts/validate-lifecycle.sh --suite` — E1.2 契約ベースライン。positive 6 / negative 3 / semantic-denied 3 / semantic-blocked 3 / semantic-pending 1 の計16件。pass=13 expected-fail=3 unexpected=0 |
+| registry & policy 検証 | ✅ 実施済（2027-01-01） | `bash scripts/validate-registry.sh --suite` — E1.3 契約ベースライン。positive 3 / negative 3 / semantic-denied 5 の計11件。pass=8 expected-fail=3 unexpected=0 |
 | セキュリティ fixture | ⏳ 未実施 | P0 実装待ち。E1.1 の semantic-denied 4件は最小セットにとどまる |
 | default build 回帰 | ⏳ 未実施 | ビルドシステム未定義（P0 は宣言的 JSON のみ） |
 | 単一ユーザー/単一ホスト境界 | ⏳ 未実施 | 実行系なし（P1 以降） |
