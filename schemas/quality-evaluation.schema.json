@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://searchspool-extensions.local/schemas/quality-evaluation.schema.json",
+  "title": "Quality Evaluation Result",
+  "description": "EX-09 quality evaluation output contract. Runtime scoring is Core H1.5 scope; this schema defines the declarative result format.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evaluation_id",
+    "evaluated_at",
+    "package_id",
+    "version",
+    "source_metrics",
+    "evidence_score",
+    "permission_compliance",
+    "compatibility_evaluation",
+    "overall_result",
+    "blocking_reasons"
+  ],
+  "properties": {
+    "evaluation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "package_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "source_metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "success_count",
+          "failure_count",
+          "error_rate",
+          "avg_latency_ms",
+          "last_evaluated_at"
+        ],
+        "properties": {
+          "source_id": { "type": "string", "minLength": 1 },
+          "success_count": { "type": "integer", "minimum": 0 },
+          "failure_count": { "type": "integer", "minimum": 0 },
+          "error_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "avg_latency_ms": { "type": ["number", "null"], "minimum": 0 },
+          "last_evaluated_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "evidence_score": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "completeness",
+        "freshness_compliance",
+        "integrity_verified",
+        "provenance_confirmed"
+      ],
+      "properties": {
+        "completeness": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "freshness_compliance": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "integrity_verified": { "type": "boolean" },
+        "provenance_confirmed": { "type": "boolean" }
+      }
+    },
+    "permission_compliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "all_capabilities_declared",
+        "budget_within_limits",
+        "sources_approved",
+        "violations"
+      ],
+      "properties": {
+        "all_capabilities_declared": { "type": "boolean" },
+        "budget_within_limits": { "type": "boolean" },
+        "sources_approved": { "type": "boolean" },
+        "violations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "compatibility_evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mcp_compatible",
+        "default_build_preserved",
+        "web_only_fallback_works",
+        "known_limitations"
+      ],
+      "properties": {
+        "mcp_compatible": { "type": "boolean" },
+        "default_build_preserved": { "type": "boolean" },
+        "web_only_fallback_works": { "type": "boolean" },
+        "known_limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "overall_result": {
+      "type": "string",
+      "enum": ["pass", "fail", "pending-approval"]
+    },
+    "blocking_reasons": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

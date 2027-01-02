@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://searchspool-extensions.local/schemas/approval-request.schema.json",
+  "title": "Profile/Rank Approval Request",
+  "description": "EX-09 approval contract. Unapproved ranking changes must not modify live configuration.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "package_id",
+    "version",
+    "change_type",
+    "current_state",
+    "target_state",
+    "evaluation_result_ref",
+    "submitted_at",
+    "status",
+    "operator_decision",
+    "applied",
+    "rollback_ref"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "package_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "change_type": {
+      "type": "string",
+      "enum": ["rank-preset", "profile-update", "new-source"]
+    },
+    "current_state": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_state": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluation_result_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "submitted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending-approval", "approved", "denied", "revoked"]
+    },
+    "operator_decision": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["decided_by", "decided_at", "reason"],
+          "properties": {
+            "decided_by": { "type": "string", "minLength": 1 },
+            "decided_at": { "type": "string", "format": "date-time" },
+            "reason": { "type": ["string", "null"] }
+          }
+        },
+        { "type": "null" }
+      ]
+    },
+    "applied": {
+      "type": "boolean"
+    },
+    "rollback_ref": {
+      "type": ["string", "null"]
+    }
+  }
+}

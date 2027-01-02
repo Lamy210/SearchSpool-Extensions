@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://searchspool-extensions.local/schemas/golden-set-manifest.schema.json",
+  "title": "Golden Set Manifest",
+  "description": "Independent golden vector set manifest. Aggregates all E1.1-E1.4 fixtures with SHA-256 digests for cross-language conformance verification (Vision Change 1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "golden_set_id",
+    "version",
+    "generated_at",
+    "core_commit",
+    "total_fixtures",
+    "fixtures",
+    "manifest_digest"
+  ],
+  "properties": {
+    "golden_set_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "core_commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{7,40}$"
+    },
+    "total_fixtures": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fixtures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fixture_id",
+          "source",
+          "category",
+          "file_path",
+          "digest_sha256",
+          "expected_shape",
+          "expected_semantic"
+        ],
+        "properties": {
+          "fixture_id": { "type": "string", "minLength": 1 },
+          "source": {
+            "type": "string",
+            "enum": ["core", "e1-2-lifecycle", "e1-3-registry", "e1-4-evidence"]
+          },
+          "category": {
+            "type": "string",
+            "enum": ["positive", "negative", "semantic-denied", "semantic-blocked", "semantic-pending"]
+          },
+          "file_path": { "type": "string", "minLength": 1 },
+          "digest_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "expected_shape": {
+            "type": "string",
+            "enum": ["pass", "fail"]
+          },
+          "expected_semantic": {
+            "type": "string",
+            "enum": ["pass", "fail", "blocked", "pending", "skipped"]
+          }
+        }
+      }
+    },
+    "manifest_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

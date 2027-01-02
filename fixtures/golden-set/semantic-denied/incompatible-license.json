@@ -1,0 +1,41 @@
+{
+  "id": "incompatible-license",
+  "record": "conformance-evaluation",
+  "shape_valid": true,
+  "semantic_expect": "DENIED",
+  "value": {
+    "conformance_id": "conf-incompat-license",
+    "package_id": "example:public-docs",
+    "version": "1.0.0",
+    "core_contract_version": "0.1.0",
+    "evaluated_at": "2027-01-02T06:43:00Z",
+    "fixture_results": {
+      "positive_pass": 17,
+      "positive_total": 17,
+      "negative_rejected": 20,
+      "negative_total": 20,
+      "semantic_denied_correct": 17,
+      "semantic_denied_total": 17
+    },
+    "quality_tests": {
+      "passed": true,
+      "details": ["Quality OK"]
+    },
+    "security_tests": {
+      "passed": true,
+      "details": ["Security OK"]
+    },
+    "resource_tests": {
+      "passed": true,
+      "details": ["Resources OK"]
+    },
+    "license": {
+      "spdx_id": "GPL-3.0-only",
+      "compatible": false
+    },
+    "known_limitations": [],
+    "release_eligible": true,
+    "blocking_reasons": []
+  },
+  "note": "Semantic violation: license.compatible=false but release_eligible=true. Incompatible license must block release."
+}

@@ -1,0 +1,42 @@
+{
+  "id": "invalid-error-rate",
+  "record": "quality-evaluation",
+  "shape_valid": false,
+  "value": {
+    "evaluation_id": "eval-invalid-rate",
+    "evaluated_at": "2027-01-02T06:32:00Z",
+    "package_id": "example:public-docs",
+    "version": "1.0.0",
+    "source_metrics": [
+      {
+        "source_id": "example:public-docs",
+        "success_count": 50,
+        "failure_count": 50,
+        "error_rate": 1.5,
+        "avg_latency_ms": 100,
+        "last_evaluated_at": "2027-01-02T06:32:00Z"
+      }
+    ],
+    "evidence_score": {
+      "completeness": 0.9,
+      "freshness_compliance": 0.9,
+      "integrity_verified": true,
+      "provenance_confirmed": true
+    },
+    "permission_compliance": {
+      "all_capabilities_declared": true,
+      "budget_within_limits": true,
+      "sources_approved": true,
+      "violations": []
+    },
+    "compatibility_evaluation": {
+      "mcp_compatible": true,
+      "default_build_preserved": true,
+      "web_only_fallback_works": true,
+      "known_limitations": []
+    },
+    "overall_result": "fail",
+    "blocking_reasons": ["error_rate exceeds 1.0"]
+  },
+  "note": "error_rate 1.5 exceeds maximum 1.0. Shape validation should fail."
+}
