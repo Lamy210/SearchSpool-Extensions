@@ -1,0 +1,40 @@
+{
+  "id": "valid-conformance-report",
+  "record": "conformance-evaluation",
+  "shape_valid": true,
+  "value": {
+    "conformance_id": "conf-001-golden",
+    "package_id": "example:public-docs",
+    "version": "1.0.0",
+    "core_contract_version": "0.1.0",
+    "evaluated_at": "2027-01-02T06:20:00Z",
+    "fixture_results": {
+      "positive_pass": 17,
+      "positive_total": 17,
+      "negative_rejected": 20,
+      "negative_total": 20,
+      "semantic_denied_correct": 17,
+      "semantic_denied_total": 17
+    },
+    "quality_tests": {
+      "passed": true,
+      "details": ["All quality gates passed"]
+    },
+    "security_tests": {
+      "passed": true,
+      "details": ["No security violations detected"]
+    },
+    "resource_tests": {
+      "passed": true,
+      "details": ["Resource usage within limits"]
+    },
+    "license": {
+      "spdx_id": "MIT",
+      "compatible": true
+    },
+    "known_limitations": [],
+    "release_eligible": true,
+    "blocking_reasons": []
+  },
+  "note": "All tests pass, release_eligible=true. Valid conformance report."
+}

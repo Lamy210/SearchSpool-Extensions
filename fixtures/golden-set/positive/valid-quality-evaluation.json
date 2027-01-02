@@ -1,0 +1,42 @@
+{
+  "id": "valid-quality-evaluation",
+  "record": "quality-evaluation",
+  "shape_valid": true,
+  "value": {
+    "evaluation_id": "eval-001-golden-set",
+    "evaluated_at": "2027-01-02T06:00:00Z",
+    "package_id": "example:public-docs",
+    "version": "1.0.0",
+    "source_metrics": [
+      {
+        "source_id": "example:public-docs",
+        "success_count": 95,
+        "failure_count": 5,
+        "error_rate": 0.05,
+        "avg_latency_ms": 120.5,
+        "last_evaluated_at": "2027-01-02T06:00:00Z"
+      }
+    ],
+    "evidence_score": {
+      "completeness": 0.98,
+      "freshness_compliance": 0.95,
+      "integrity_verified": true,
+      "provenance_confirmed": true
+    },
+    "permission_compliance": {
+      "all_capabilities_declared": true,
+      "budget_within_limits": true,
+      "sources_approved": true,
+      "violations": []
+    },
+    "compatibility_evaluation": {
+      "mcp_compatible": true,
+      "default_build_preserved": true,
+      "web_only_fallback_works": true,
+      "known_limitations": []
+    },
+    "overall_result": "pass",
+    "blocking_reasons": []
+  },
+  "note": "All metrics pass, overall_result pass. Valid quality evaluation result."
+}

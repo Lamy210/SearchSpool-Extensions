@@ -104,6 +104,17 @@ else
 fi
 
 echo ""
+echo "=== 3.8 Golden set & quality evaluation suite (E1.5) ==="
+if bash scripts/validate-golden-set.sh --suite > /tmp/golden.out 2>&1; then
+  record PASS "golden set suite" "$(tail -1 /tmp/golden.out)"
+else
+  record FAIL "golden set suite" "$(tail -1 /tmp/golden.out)"
+  echo "---- golden set output ----"
+  cat /tmp/golden.out | sed 's/^/    /'
+  echo "---------------------------"
+fi
+
+echo ""
 echo "=== 4. OpenSpec document structure ==="
 if command -v openspec >/dev/null 2>&1; then
   if openspec validate --strict extension-framework >/tmp/openspec.out 2>&1; then
@@ -121,6 +132,7 @@ record UNKNOWN "Signature / trust root"          "E0.3 scope — no runtime or s
 record UNKNOWN "Lifecycle runtime / CLI"           "E1.2 defines contract only; no runtime or CLI implemented"
 record UNKNOWN "Registry runtime / API"              "E1.3 defines declarative contracts only; no runtime registry server"
 record UNKNOWN "Evidence / cross-search runtime"     "E1.4 defines declarative contracts only; no runtime search or evidence collection"
+record UNKNOWN "Golden set runtime evaluation"       "E1.5 defines declarative contracts only; no runtime scoring or ranking"
 record UNKNOWN "Catalog / marketplace (E3.2)"        "E3.2 scope — separate review required"
 record UNKNOWN "MCP tool definition stability"   "EX-15 — no tools defined yet"
 record UNKNOWN "Premise gates E0.2/E0.3/E0.4/H1.1" "all open as of $(date -u +%Y-%m-%d); baseline only references pinned Core artifacts"

@@ -1,0 +1,33 @@
+{
+  "id": "invalid-overall-result",
+  "record": "quality-evaluation",
+  "shape_valid": false,
+  "value": {
+    "evaluation_id": "eval-invalid-result",
+    "evaluated_at": "2027-01-02T06:31:00Z",
+    "package_id": "example:public-docs",
+    "version": "1.0.0",
+    "source_metrics": [],
+    "evidence_score": {
+      "completeness": 0.9,
+      "freshness_compliance": 0.9,
+      "integrity_verified": true,
+      "provenance_confirmed": true
+    },
+    "permission_compliance": {
+      "all_capabilities_declared": true,
+      "budget_within_limits": true,
+      "sources_approved": true,
+      "violations": []
+    },
+    "compatibility_evaluation": {
+      "mcp_compatible": true,
+      "default_build_preserved": true,
+      "web_only_fallback_works": true,
+      "known_limitations": []
+    },
+    "overall_result": "approved",
+    "blocking_reasons": []
+  },
+  "note": "overall_result 'approved' is not in enum [pass, fail, pending-approval]. Shape validation should fail."
+}

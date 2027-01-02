@@ -1,0 +1,41 @@
+{
+  "id": "failed-fixture-release-eligible",
+  "record": "conformance-evaluation",
+  "shape_valid": true,
+  "semantic_expect": "DENIED",
+  "value": {
+    "conformance_id": "conf-failed-release",
+    "package_id": "example:public-docs",
+    "version": "1.0.0",
+    "core_contract_version": "0.1.0",
+    "evaluated_at": "2027-01-02T06:41:00Z",
+    "fixture_results": {
+      "positive_pass": 15,
+      "positive_total": 17,
+      "negative_rejected": 20,
+      "negative_total": 20,
+      "semantic_denied_correct": 17,
+      "semantic_denied_total": 17
+    },
+    "quality_tests": {
+      "passed": true,
+      "details": ["Quality OK"]
+    },
+    "security_tests": {
+      "passed": true,
+      "details": ["Security OK"]
+    },
+    "resource_tests": {
+      "passed": true,
+      "details": ["Resources OK"]
+    },
+    "license": {
+      "spdx_id": "MIT",
+      "compatible": true
+    },
+    "known_limitations": [],
+    "release_eligible": true,
+    "blocking_reasons": []
+  },
+  "note": "EX-18 violation: positive_pass (15) < positive_total (17) but release_eligible=true. Failed fixtures must block release."
+}

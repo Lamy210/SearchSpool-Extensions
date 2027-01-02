@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://searchspool-extensions.local/schemas/conformance-evaluation.schema.json",
+  "title": "Conformance Evaluation Report",
+  "description": "EX-18 conformance report contract. Packages must provide fixture results, test outcomes, license info, and known limitations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "conformance_id",
+    "package_id",
+    "version",
+    "core_contract_version",
+    "evaluated_at",
+    "fixture_results",
+    "quality_tests",
+    "security_tests",
+    "resource_tests",
+    "license",
+    "known_limitations",
+    "release_eligible",
+    "blocking_reasons"
+  ],
+  "properties": {
+    "conformance_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "package_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "core_contract_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "evaluated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "fixture_results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "positive_pass",
+        "positive_total",
+        "negative_rejected",
+        "negative_total",
+        "semantic_denied_correct",
+        "semantic_denied_total"
+      ],
+      "properties": {
+        "positive_pass": { "type": "integer", "minimum": 0 },
+        "positive_total": { "type": "integer", "minimum": 0 },
+        "negative_rejected": { "type": "integer", "minimum": 0 },
+        "negative_total": { "type": "integer", "minimum": 0 },
+        "semantic_denied_correct": { "type": "integer", "minimum": 0 },
+        "semantic_denied_total": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "quality_tests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passed", "details"],
+      "properties": {
+        "passed": { "type": "boolean" },
+        "details": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "security_tests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passed", "details"],
+      "properties": {
+        "passed": { "type": "boolean" },
+        "details": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "resource_tests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passed", "details"],
+      "properties": {
+        "passed": { "type": "boolean" },
+        "details": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spdx_id", "compatible"],
+      "properties": {
+        "spdx_id": { "type": "string", "minLength": 1 },
+        "compatible": { "type": "boolean" }
+      }
+    },
+    "known_limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "release_eligible": {
+      "type": "boolean"
+    },
+    "blocking_reasons": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

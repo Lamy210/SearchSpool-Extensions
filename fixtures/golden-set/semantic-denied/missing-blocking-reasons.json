@@ -1,0 +1,43 @@
+{
+  "id": "missing-blocking-reasons",
+  "record": "quality-evaluation",
+  "shape_valid": true,
+  "semantic_expect": "DENIED",
+  "value": {
+    "evaluation_id": "eval-no-blocking",
+    "evaluated_at": "2027-01-02T06:42:00Z",
+    "package_id": "example:public-docs",
+    "version": "1.0.0",
+    "source_metrics": [
+      {
+        "source_id": "example:public-docs",
+        "success_count": 50,
+        "failure_count": 50,
+        "error_rate": 0.5,
+        "avg_latency_ms": 200,
+        "last_evaluated_at": "2027-01-02T06:42:00Z"
+      }
+    ],
+    "evidence_score": {
+      "completeness": 0.5,
+      "freshness_compliance": 0.5,
+      "integrity_verified": false,
+      "provenance_confirmed": false
+    },
+    "permission_compliance": {
+      "all_capabilities_declared": true,
+      "budget_within_limits": true,
+      "sources_approved": true,
+      "violations": []
+    },
+    "compatibility_evaluation": {
+      "mcp_compatible": true,
+      "default_build_preserved": true,
+      "web_only_fallback_works": true,
+      "known_limitations": []
+    },
+    "overall_result": "fail",
+    "blocking_reasons": []
+  },
+  "note": "Semantic violation: overall_result=fail but blocking_reasons is empty. Fail results must include blocking reasons."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "valid-approval-request-pending",
+  "record": "approval-request",
+  "shape_valid": true,
+  "value": {
+    "request_id": "req-001-pending",
+    "package_id": "example:public-docs",
+    "version": "1.1.0",
+    "change_type": "rank-preset",
+    "current_state": "unsubmitted",
+    "target_state": "pending-approval",
+    "evaluation_result_ref": "eval-001-golden-set",
+    "submitted_at": "2027-01-02T06:10:00Z",
+    "status": "pending-approval",
+    "operator_decision": null,
+    "applied": false,
+    "rollback_ref": null
+  },
+  "note": "Valid pending-approval state. applied=false, no operator decision yet."
+}
